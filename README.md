@@ -1,3 +1,5 @@
+> **Support independent research (one-time or monthly):** [Sponsor on GitHub Sponsors](https://github.com/sponsors/staccDOTsol)
+
 # MathOverflow 504792: Non-Hamiltonian Chordal Graph of Toughness Exactly 3/2
 
 This repository proves that the answer to **MathOverflow 504792** (tracked as `google-deepmind/formal-conjectures#12816`) is **Yes**: there exists a finite chordal graph whose toughness is **exactly** `3/2` and which is non-Hamiltonian.
