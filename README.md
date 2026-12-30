@@ -1,3 +1,5 @@
+> **Support independent research (one-time or monthly):** [Sponsor on GitHub Sponsors](https://github.com/sponsors/staccDOTsol)
+
 # MathOverflow 504792 · A non-Hamiltonian chordal graph of toughness exactly 3/2
 
 **Yes.** The [written proof](PROOF_MO504792.md) uses [Theorem 6 of Bauer, Broersma and Veldman (2000)](https://ris.utwente.nl/ws/files/6708998/Bauer00not.pdf#page=5). Taking $\varepsilon=1/8$ gives a finite chordal graph $G_0$ with no Hamilton path and toughness at least $13/8 > 3/2$.
