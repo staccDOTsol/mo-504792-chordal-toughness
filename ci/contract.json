@@ -1,0 +1,42 @@
+{
+  "proofs": {
+    "MO504792_Proof.lean": {
+      "MO504792.attach_simplicial_k3_exact_three_halves": ["propext", "Classical.choice", "Quot.sound"],
+      "MO504792.attach_simplicial_k3_exact_three_halves._proof_1_1": ["propext", "Classical.choice", "Quot.sound"],
+      "MO504792.attach_simplicial_k3_exact_three_halves._proof_1_2": ["propext", "Classical.choice", "Quot.sound"],
+      "MO504792.attach_simplicial_k3_exact_three_halves._proof_1_3": ["propext", "Classical.choice", "Quot.sound"],
+      "MO504792.attach_simplicial_k3_exact_three_halves._proof_1_4": ["propext", "Classical.choice", "Quot.sound"],
+      "MO504792.attach_simplicial_k3_exact_three_halves._proof_1_5": ["propext", "Classical.choice", "Quot.sound"],
+      "MO504792.attach_simplicial_k3_exact_three_halves._proof_1_6": ["propext", "Classical.choice", "Quot.sound"],
+      "MO504792.case1_x_in_S": ["propext", "Classical.choice", "Quot.sound"],
+      "MO504792.case1_x_in_S._proof_1_1": ["propext", "Classical.choice", "Quot.sound"],
+      "MO504792.case2_T_not_sub": ["propext", "Classical.choice", "Quot.sound"],
+      "MO504792.case2_T_not_sub._proof_1_1": ["propext", "Classical.choice", "Quot.sound"],
+      "MO504792.case3_c0_eq_1": ["propext", "Classical.choice", "Quot.sound"],
+      "MO504792.case3_c0_eq_1._proof_1_1": ["propext", "Classical.choice", "Quot.sound"],
+      "MO504792.case3a_nbr_outside": ["propext", "Classical.choice", "Quot.sound"],
+      "MO504792.case3a_nbr_outside._proof_1_1": ["propext", "Classical.choice", "Quot.sound"],
+      "MO504792.case3b_nbr_inside": ["propext", "Classical.choice", "Quot.sound"],
+      "MO504792.case3b_nbr_inside._proof_1_1": ["propext", "Classical.choice", "Quot.sound"],
+      "MO504792.case3b_nbr_inside._proof_1_2": ["propext", "Classical.choice", "Quot.sound"],
+      "MO504792.min_deg_ge_four": ["propext", "Classical.choice", "Quot.sound"],
+      "MO504792.min_deg_ge_four._proof_1_1": ["propext", "Classical.choice", "Quot.sound"],
+      "MO504792.upper_bound_exact_three_halves": []
+    },
+    "ci/Statements.lean": {}
+  },
+  "smoke": [
+    {
+      "source": "verify_mo504792.py",
+      "args": [],
+      "stderr": "",
+      "stdout": "PASS K5\\+2simp sets=127 cut=5/2 tau0=5/2 strict=true w=2 choices=20 tau=3/2\nPASS K7\\+3simp sets=1023 cut=7/3 tau0=7/3 strict=true w=3 choices=63 tau=3/2\nPASS K6_K4_K6 sets=255 cut=4/2 tau0=2 strict=true w=4 choices=40 tau=3/2\nREJECT K8_3K5_simp sets=2047 cut=6/4 tau0=3/2 strict=false choices=0\nPASS K8\\+4simp sets=4095 cut=8/4 tau0=2 strict=true w=4 choices=112 tau=3/2\nPASS graphs=5 strict=4 rejected=1 choices=235\n"
+    },
+    {
+      "source": "ci/replay_toughness.py",
+      "args": [],
+      "stderr": "",
+      "stdout": "REPLAY K5\\+2simp sets=127 min=5/2 removed=0,1,2,3,4 left=5/6\nREPLAY K7\\+3simp sets=1023 min=7/3 removed=0,1,2,3,4,5,6 left=7/8/9\nREPLAY K6_K4_K6 sets=255 min=2 removed=0,1,2,3 left=4,5/6,7\nREPLAY K8_3K5_simp sets=2047 min=3/2 removed=0,1,2,3,4,5 left=6,7/8/9/10\nREPLAY K8\\+4simp sets=4095 min=2 removed=0,1,2,3,4,5,6,7 left=8/9/10/11\n"
+    }
+  ]
+}

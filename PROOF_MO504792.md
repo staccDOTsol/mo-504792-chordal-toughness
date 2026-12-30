@@ -7,7 +7,7 @@ Does there exist a finite chordal graph whose toughness is **exactly** $3/2$ and
 
 ## Theorem
 
-Let $G_0$ be any finite non-Hamiltonian chordal graph with toughness $\tau(G_0) > 3/2$. (Such graphs exist by Bauer, Broersma, and Veldman, *Not every 2-tough graph is Hamiltonian*, Discrete Appl. Math. **99** (2000), 317-321, who construct $(7/4 - \varepsilon)$-tough non-Hamiltonian chordal graphs for every $\varepsilon > 0$.)
+Let $G_0$ be any finite, non-complete, non-Hamiltonian chordal graph with toughness $\tau(G_0) > 3/2$. For existence, apply [Theorem 6 of Bauer, Broersma and Veldman, *Not every 2-tough graph is Hamiltonian*, Discrete Appl. Math. **99** (2000), 317–321](https://ris.utwente.nl/ws/files/6708998/Bauer00not.pdf#page=5) with $\varepsilon=1/8$. The resulting chordal graph has toughness at least $7/4-1/8=13/8>3/2$. It has no Hamilton path, so it is non-complete and has no Hamilton cycle.
 
 Pick any simplicial vertex $w \in V(G_0)$ and any two distinct neighbors $u, v \in N_{G_0}(w)$. Let $T = \{u, v, w\}$, and form $G$ from $G_0$ by adding one new vertex $x$ with neighborhood $N_G(x) = T$.
 
@@ -16,10 +16,10 @@ Then $G$ is a finite **chordal**, **non-Hamiltonian** graph with toughness **exa
 ## Proof
 
 1. **Existence of $w, u, v$ and $T$ being a $K_3$.**
-   Since $G_0$ is non-Hamiltonian, it is not complete. By Dirac's theorem, every non-complete chordal graph has a simplicial vertex $w$ (meaning $N_{G_0}(w)$ is a clique). Because $G_0$ is $t$-tough for some $t > 3/2$ and non-complete, removing $N_{G_0}(w)$ disconnects $w$ from $V(G_0) \setminus (\{w\} \cup N_{G_0}(w)) \ne \emptyset$, giving at least $2$ components. Hence $|N_{G_0}(w)| \ge 2t > 3$, so $|N_{G_0}(w)| \ge 4$. Thus we can pick two distinct vertices $u, v \in N_{G_0}(w)$. Since $N_{G_0}(w)$ is a clique, $uv \in E(G_0)$, so $T = \{u, v, w\}$ is a clique of size $3$ in $G_0$. Note also that $|V(G_0)| \ge 5$ (indeed $|V(G_0)| \ge 6$ since $G_0$ is non-complete and $\delta(G_0) \ge 4$).
+   By Dirac's theorem, $G_0$ has a simplicial vertex $w$, meaning $N_{G_0}(w)$ is a clique. If $w$ were universal this would make $G_0$ complete. Thus deleting $N_{G_0}(w)$ leaves $w$ isolated and at least one other vertex. Fix $t>3/2$ for which $G_0$ is $t$-tough. Then $|N_{G_0}(w)| \ge 2t > 3$, so $w$ has at least four neighbors and $G_0$ has at least six vertices. Any two distinct neighbors $u,v$ are adjacent, making $T = \{u,v,w\}$ a clique of size three.
 
 2. **$G$ is chordal.**
-   In $G$, the new vertex $x$ is simplicial (its neighborhood $T$ is a clique), and $G - x = G_0$ is chordal. Adding a simplicial vertex to a chordal graph preserves chordality (any cycle using $x$ contains two vertices of $T$, which are adjacent in $G$, forming a chord).
+   Cycles avoiding $x$ lie in the chordal graph $G_0$. In any cycle of length at least four through $x$, its two neighbors on the cycle lie in $T$. The edge between them is a chord.
 
 3. **$G$ is non-Hamiltonian.**
    Suppose for contradiction that $G$ has a Hamiltonian cycle $C$. The two neighbors of $x$ on $C$ are two distinct vertices $a, b \in N_G(x) = T$. Since $T$ is a clique, $ab \in E(G_0)$. Replacing the subpath $a - x - b$ in $C$ with the single edge $ab$ yields a Hamiltonian cycle of $G_0$, contradicting that $G_0$ is non-Hamiltonian.
@@ -52,4 +52,6 @@ Then $G$ is a finite **chordal**, **non-Hamiltonian** graph with toughness **exa
 
 ## Scope Note
 
-This proof is completely unconditional given the published theorem of Bauer, Broersma, and Veldman (2000), *Discrete Appl. Math.* **99**, 317-321, establishing the existence of $(7/4 - \varepsilon)$-tough non-Hamiltonian chordal graphs (taking any $\varepsilon \in (0, 1/4)$ gives $\tau(G_0) > 3/2$). In particular, `MO/504792` (`FC#12816`) is resolved **YES** in 5 lines without constructing an explicit BBV graph from scratch; we can also formalize this entire reduction theorem in standalone Lean 4 / Mathlib against `Mathoverflow210811.HasToughness`.
+The existence argument uses the published theorem above. [The Lean file](MO504792_Proof.lean) proves the arithmetic consequences of the supplied case hypotheses. Steps 1–5 provide the graph-theoretic reasoning, including why every disconnecting cut satisfies one of those hypotheses.
+
+The [finite checks](README.md#what-the-checks-establish) exercise only chordality and toughness. In particular, the six-vertex cut of `K8_3K5_simp` has $2|S|=12=3c$. This excludes that input from the strict premise used in Step 5. It leaves the conditional argument unchanged.

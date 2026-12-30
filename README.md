@@ -1,38 +1,37 @@
-# MathOverflow 504792: Non-Hamiltonian Chordal Graph of Toughness Exactly 3/2
+# MathOverflow 504792 · A non-Hamiltonian chordal graph of toughness exactly 3/2
 
-This repository proves that the answer to **MathOverflow 504792** (tracked as `google-deepmind/formal-conjectures#12816`) is **Yes**: there exists a finite chordal graph whose toughness is **exactly** `3/2` and which is non-Hamiltonian.
+**Yes.** The [written proof](PROOF_MO504792.md) uses [Theorem 6 of Bauer, Broersma and Veldman (2000)](https://ris.utwente.nl/ws/files/6708998/Bauer00not.pdf#page=5). Taking $\varepsilon=1/8$ gives a finite chordal graph $G_0$ with no Hamilton path and toughness at least $13/8 > 3/2$.
 
-## Main Result
+Choose a simplicial vertex $w$ and two distinct neighbors $u,v$. Add one vertex $x$ adjacent exactly to the triangle $T=\{u,v,w\}$. This preserves chordality. A Hamilton cycle through $x$ would shortcut to one in $G_0$. Deleting $T$ leaves two components, giving the upper bound $3/2$. The cut analysis in Step 5 gives the matching lower bound.
 
-Let $G_0$ be any finite non-Hamiltonian chordal graph with toughness $\tau(G_0) > 3/2$ (guaranteed to exist by Bauer, Broersma, and Veldman, *Not every 2-tough graph is Hamiltonian*, Discrete Appl. Math. **99** (2000), 317-321, who construct $(7/4 - \varepsilon)$-tough non-Hamiltonian chordal graphs for every $\varepsilon > 0$).
+## What the checks establish
 
-By Dirac's theorem, $G_0$ has a simplicial vertex $w$ (so $N_{G_0}(w)$ is a clique). Since $G_0$ is non-complete and $t$-tough with $t > 3/2$, $\deg(w) \ge 2t > 3$, hence $\deg(w) \ge 4$. Pick any two distinct neighbors $u, v \in N_{G_0}(w)$, let $T = \{u, v, w\}$ (a $K_3$), and form $G$ by adding a single new vertex $x$ with neighborhood $N_G(x) = T$.
+[Lean](MO504792_Proof.lean) verifies the integer inequalities. In particular, `MO504792.attach_simplicial_k3_exact_three_halves` proves $3c \le 2s$ for natural numbers $s,c$ given $2 \le c$ and `CutCase s c`. The written proof supplies the graph-to-case argument, the equality cut and the non-Hamiltonicity argument.
 
-Then $G$ is:
-- finite,
-- **chordal** ($x$ is simplicial in $G$),
-- **non-Hamiltonian** (shortcutting $x$ along the clique $T$ would yield a Hamiltonian cycle in $G_0$), and
-- **toughness exactly $3/2$** (`tau(G) <= 3/2` via $S = T$; `tau(G) >= 3/2` via a 5-case split using integrality `2|S_0| > 3c_0 => 2|S_0| >= 3c_0 + 1 => 2(|S_0|+1) >= 3(c_0+1)`).
+[Python](verify_mo504792.py) checks chordality and exact rational toughness on five fixed inputs. **Four pass the strict toughness hypothesis.** For each of those four it tests every simplicial $w$ and every unordered pair of distinct neighbors. All 235 choices give a chordal graph with toughness exactly $3/2$. The examples do not test non-Hamiltonicity.
 
-## Files
+| Starting graph | Proper removal sets | Minimum cut ratio | Strictly above 3/2 | Attachment choices |
+|---|---:|---:|:---:|---:|
+| `K5+2simp` | 127 | 5/2 | Yes | 20 |
+| `K7+3simp` | 1,023 | 7/3 | Yes | 63 |
+| `K6_K4_K6` | 255 | 4/2 = 2 | Yes | 40 |
+| `K8_3K5_simp` | 2,047 | 6/4 = 3/2 | **No** | 0 |
+| `K8+4simp` | 4,095 | 8/4 = 2 | Yes | 112 |
 
-- `PROOF_MO504792.md`: Complete 5-step proof.
-- `MO504792_Proof.lean`: Standalone zero-Mathlib Lean 4.37.1 proof of the exact toughness-`3/2` arithmetic/case-split reduction (`-DautoImplicit=false`, 0 errors, 0 warnings, 0 `sorry`, 0 `native_decide`, only standard axioms `[propext, Classical.choice, Quot.sound]`).
-- `verify_mo504792.py`: Exhaustive brute-force Python verifier checking chordality and exact rational toughness `3/2` on 5 test families.
-- `SHA256SUMS.txt`: Checksums for all files.
+The fourth input must print `REJECT`. Removing `{0,1,2,3,4,5}` leaves `{6,7}`, `{8}`, `{9}` and `{10}`. Equality fails the strict starting hypothesis. The previous `5/2` came from stopping too early. On the fifth input, deleting the central eight vertices leaves four isolated vertices.
 
-## Verification
+## Run the gate
 
-```bash
-lean -DautoImplicit=false MO504792_Proof.lean
-python3 verify_mo504792.py
-sha256sum -c SHA256SUMS.txt
+From the clean repository root with Python 3 and the pinned Lean 4.37.1 installed, run
+
+```sh
+python3 -I -B ci/verify.py
 ```
 
-## Scope Note
+The [workflow](.github/workflows/lean-and-companion-ci.yml) runs this same command. The gate checks `SHA256SUMS.txt` before and after execution, builds in a temporary directory with warnings fatal and automatic implicit variables disabled, checks the [reviewed signatures](ci/Statements.lean) and compares each compiled theorem's exact axiom set with [the contract](ci/contract.json). Twenty declarations use exactly `propext`, `Classical.choice` and `Quot.sound`. `upper_bound_exact_three_halves` uses none.
 
-`MO504792_Proof.lean` verifies the arithmetic/case-split reduction (`attach_simplicial_k3_exact_three_halves`, `case3a_nbr_outside`, etc.), not the graph-theoretic chordal/Hamiltonian/toughness definitions themselves. The existence of a finite non-Hamiltonian chordal graph $G_0$ with $\tau(G_0) > 3/2$ relies on the published theorem of Bauer, Broersma, and Veldman (2000), *Discrete Appl. Math.* **99**, 317-321.
+The contract also requires successful exits, empty stderr and complete matching output from both Python checks. The [independent replay](ci/replay_toughness.py) compares component counts for all 7,547 proper starting removal sets and reports the minimizing cuts. The main checker enumerates another 1,071,893 proper removal sets across the attachments. See the [local verification report](P0_FIX_RESULT.md).
 
 ## Author
 
-`@staccoverflow` (https://x.com/staccoverflow)
+[@staccoverflow](https://x.com/staccoverflow)

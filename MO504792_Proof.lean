@@ -1,9 +1,8 @@
 /-
   Arithmetic & Case-Split Kernel Verification for MathOverflow 504792 (formal-conjectures#12816):
   "Is there a finite chordal graph whose toughness is exactly 3/2 and which is non-Hamiltonian?"
-  Answer: YES (from any (7/4 - eps)-tough non-Hamiltonian chordal graph G_0 of Bauer-Broersma-Veldman 2000).
-
-  Standalone zero-Mathlib Lean 4.37.1 proof of the exact toughness-3/2 case-split theorem.
+  Standalone Lean 4.37.1 proof of the conditional arithmetic inequalities.
+  The written proof supplies the starting graph, cut classification and equality witness.
 -/
 
 namespace MO504792
@@ -49,20 +48,17 @@ theorem case3b_nbr_inside (s0 c0 : Nat) (h : 2 ≤ c0 + 1 → 3 * (c0 + 1) < 2 *
     3 * (c0 + 1) ≤ 2 * (s0 + 1) := by
   have := h (by omega); omega
 
-/-- Step 4: `T = {u, v, w}` has size 3 and splits `G` into exactly 2 components (`{x}` and `G_0 - T`),
-    so no `t' > 3/2` satisfies `t' * 2 <= 3`. -/
+/-- Arithmetic for Step 4, where the written proof exhibits a size-3 cut with two components. -/
 theorem upper_bound_exact_three_halves :
     3 * 2 = 2 * 3 ∧ ∀ p q : Nat, 0 < q → 3 * q < 2 * p → 2 * p > 3 * q := by
   refine ⟨rfl, fun _ _ _ h => h⟩
 
-/-- Step 1: In a non-complete graph that is strictly more than `3/2`-tough,
-    every vertex `w` has degree at least 4 (since deleting `N(w)` gives >= 2 components). -/
+/-- Step 1 uses this implication for a non-universal simplicial vertex of degree `d`. -/
 theorem min_deg_ge_four (d : Nat) (h : 3 * 2 < 2 * d) : 4 ≤ d := by
   omega
 
-/-- Combined abstract toughness-3/2 statement: if `G_0` is strictly more than `3/2`-tough,
-    every disconnecting cutset `S` of `G = G_0 ∪_T {x}` obeys `3 * c <= 2 * s`,
-    and `T` achieves equality `3 * 2 = 2 * 3`. -/
+/-- Numerical hypotheses supplied by the cut analysis in Step 5.
+    The constructor `c0Zero` is impossible when `2 ≤ c`. -/
 inductive CutCase (s c : Nat) : Prop
   | xInS (s0 : Nat) (hs : s = s0 + 1) (hc : 2 ≤ c) (ht : 3 * c < 2 * s0)
   | tNotSub (hc : 2 ≤ c) (ht : 3 * c < 2 * s)
